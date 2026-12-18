@@ -1765,7 +1765,7 @@
             "[Experimental] Open PDF with the external viewer set in \"View > Pdf > External: command\".",
             "[Legacy] Open PDF with the built-in tab viewer with vscode WebView API.",
             "[Legacy] Open PDF with the built-in tab viewer with vscode WebView API, reveal existing one if possible.",
-            "[Experimental] Open PDF with the lightweight tab viewer based on the PDF preview of VS Code. It needs no local HTTP server, which helps in remote setups, but has no sidebar, theming or other settings of the built-in tab viewer."
+            "[Experimental] Open PDF with the tab viewer based on the PDF preview of VS Code."
           ]
         },
         "latex-workshop.view.pdf.tab.editorGroup": {
