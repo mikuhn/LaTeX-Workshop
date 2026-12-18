@@ -36,11 +36,16 @@ function findChrome() {
     return candidates.find(candidate => candidate && (fs.existsSync(candidate) || spawnSync(candidate, ['--version']).status === 0))
 }
 
+/** Like vscode.l10n.t() without translations. */
+function format(message, ...args) {
+    return message.replace(/\{(\d+)\}/g, (match, index) => args[index] ?? match)
+}
+
 /** The page of the viewer, from the compiled getHtml() with a stub of the vscode module. */
 function getPage(origin) {
     const load = Module._load
     Module._load = function (request, ...args) {
-        return request === 'vscode' ? { env: { language: 'en' } } : load.call(this, request, ...args)
+        return request === 'vscode' ? { env: { language: 'en' }, l10n: { t: format } } : load.call(this, request, ...args)
     }
     try {
         const { getHtml } = createRequire(import.meta.url)(path.join(root, 'out', 'src', 'preview', 'viewer', 'vscodehtml.js'))
@@ -242,6 +247,19 @@ for (const [line, record] of Object.entries(records)) {
         assert.ok(Math.abs(pos[0] - centerX) <= 1 && Math.abs(pos[1] - centerY) <= 1, `${pos} instead of ${centerX},${centerY}`)
     })
 }
+
+test('the translations have only strings of vscode.l10n.t(), and German all of them', () => {
+    const sources = ['vscodehtml.ts', 'vscodepanel.ts'].map(file => fs.readFileSync(path.join(root, 'src', 'preview', 'viewer', file), 'utf8')).join('')
+    const strings = [...sources.matchAll(/l10n\.t\('((?:[^'\\]|\\.)*)'/g)].map(match => match[1])
+    assert.ok(strings.length > 0)
+    for (const file of fs.readdirSync(path.join(dir, '..', 'l10n'))) {
+        const bundle = JSON.parse(fs.readFileSync(path.join(dir, '..', 'l10n', file), 'utf8'))
+        assert.deepEqual(Object.keys(bundle).filter(key => !strings.includes(key)), [], file)
+        if (file.endsWith('.de.json')) {
+            assert.deepEqual(strings.filter(string => !bundle[string]), [], file)
+        }
+    }
+})
 
 test('indicators fade out, without errors', { skip }, async () => {
     await browser.waitFor('!document.querySelector(".synctex-indicator")', 5000)

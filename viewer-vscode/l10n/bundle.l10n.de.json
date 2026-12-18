@@ -1,0 +1,22 @@
+{
+  "Fit Width": "Seitenbreite",
+  "Fit Page": "Seitengröße",
+  "Find": "Suche",
+  "Page and Zoom": "Seite und Zoom",
+  "of {0}": "von {0}",
+  "({0} of {1})": "({0} von {1})",
+  "This document has no page {0}.": "Dieses Dokument hat keine Seite {0}.",
+  "Page": "Seite",
+  "Zoom Out": "Verkleinern",
+  "Zoom": "Zoom",
+  "Zoom In": "Vergrößern",
+  "{0} of {1}": "{0} von {1}",
+  "No results": "Keine Ergebnisse",
+  "Previous Match": "Vorherige Übereinstimmung",
+  "Next Match": "Nächste Übereinstimmung",
+  "Close": "Schließen",
+  "The password is incorrect. Enter the password of {0}.": "Das Passwort ist falsch. Geben Sie das Passwort für {0} ein.",
+  "Enter the password of {0}.": "Geben Sie das Passwort für {0} ein.",
+  "The PDF is protected with a password.": "Die PDF-Datei ist durch ein Passwort geschützt.",
+  "The file is not a valid PDF document.": "Die Datei ist kein gültiges PDF-Dokument."
+}

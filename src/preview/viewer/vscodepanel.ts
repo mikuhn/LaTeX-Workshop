@@ -163,15 +163,17 @@ class VSCodeViewerPanel {
                 const password = await vscode.window.showInputBox({
                     password: true,
                     ignoreFocusOut: true,
-                    prompt: `${message.incorrect ? 'The password is incorrect. ' : ''}Enter the password of ${path.basename(this.pdfUri.path)}.`
+                    prompt: message.incorrect
+                        ? vscode.l10n.t('The password is incorrect. Enter the password of {0}.', path.basename(this.pdfUri.path))
+                        : vscode.l10n.t('Enter the password of {0}.', path.basename(this.pdfUri.path))
                 })
                 this.post(password === undefined
-                    ? { type: 'message', text: 'The PDF is protected with a password.', load: message.load }
+                    ? { type: 'message', text: vscode.l10n.t('The PDF is protected with a password.'), load: message.load }
                     : { type: 'password', password, load: message.load })
                 break
             }
             case 'error':
-                this.post({ type: 'message', text: 'The file is not a valid PDF document.' })
+                this.post({ type: 'message', text: vscode.l10n.t('The file is not a valid PDF document.') })
                 break
             default:
                 break

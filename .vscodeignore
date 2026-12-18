@@ -12,7 +12,8 @@ src/**/*.md
 samples/
 types/
 viewer/**/*.ts
-viewer-vscode/
+viewer-vscode/**
+!viewer-vscode/l10n/**
 .devcontainer/
 .github/
 .gitignore

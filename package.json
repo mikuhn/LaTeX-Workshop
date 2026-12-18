@@ -5,6 +5,7 @@
   "icon": "icons/icon.png",
   "version": "10.20.1",
   "publisher": "James-Yu",
+  "l10n": "./viewer-vscode/l10n",
   "license": "MIT",
   "homepage": "https://github.com/James-Yu/LaTeX-Workshop",
   "repository": {
