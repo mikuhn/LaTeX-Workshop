@@ -7,6 +7,7 @@ import { lw } from '../lw'
 import type { SyncTeXRecordToPDF, SyncTeXRecordToPDFAll, ViewerMode } from '../types'
 import * as manager from './viewer/pdfviewermanager'
 import { populate } from './viewer/pdfviewerpanel'
+import * as vscodeViewer from './viewer/vscodepanel'
 
 import type { ClientRequest, PdfViewerParams, PdfViewerState } from '../../types/latex-workshop-protocol-types/index'
 import { Client } from './viewer/client'
@@ -25,6 +26,7 @@ export {
     refresh,
     view
 }
+export const vscodeViewerCommands = { find: vscodeViewer.find }
 export { serializer } from './viewer/pdfviewerpanel'
 export { hook } from './viewer/pdfviewerhook'
 
@@ -38,7 +40,7 @@ lw.onConfigChange(['view.pdf.toolbar.hide.timeout', 'view.pdf.invert', 'view.pdf
     reload()
 })
 
-const isViewing = (fileUri: vscode.Uri) => manager.getClients(fileUri) !== undefined
+const isViewing = (fileUri: vscode.Uri) => manager.getClients(fileUri) !== undefined || vscodeViewer.getPanels(fileUri).size > 0
 
 function reload(): void {
     manager.getClients()?.forEach(client => {
@@ -54,6 +56,7 @@ function reload(): void {
  */
 function refresh(pdfUri?: vscode.Uri): void {
     logger.log(`Call refreshExistingViewer: ${pdfUri ?? 'undefined'} .`)
+    vscodeViewer.refresh(pdfUri)
     if (pdfUri === undefined) {
         manager.getClients()?.forEach(client => {
             client.send({type: 'refresh', pdfFileUri: client.pdfFileUri})
@@ -90,7 +93,7 @@ async function view(pdfUri: vscode.Uri, mode?: 'tab' | 'browser' | 'external'): 
     }
     if (viewerMode === 'browser') {
         return viewInBrowser(pdfUri)
-    } else if (viewerMode === 'tab') {
+    } else if (viewerMode === 'tab' || viewerMode === 'tab-vscode') {
         return viewInCustomEditor(pdfUri)
     } else if (viewerMode === 'legacy' || viewerMode === 'singleton') {
         return viewInWebviewPanel(pdfUri, tabEditorGroup, true)
@@ -383,10 +386,16 @@ function getParams(): PdfViewerParams {
  * @param record The position to be revealed.
  */
 async function locate(pdfUri: vscode.Uri, record: SyncTeXRecordToPDF | SyncTeXRecordToPDFAll[]): Promise<void> {
+    if (vscodeViewer.locate(pdfUri, record)) {
+        return
+    }
     let clientSet = manager.getClients(pdfUri)
     if (clientSet === undefined || clientSet.size === 0) {
         logger.log(`PDF is not opened: ${pdfUri.toString(true)} , try opening.`)
         await view(pdfUri)
+        if (vscodeViewer.locate(pdfUri, record)) {
+            return
+        }
         clientSet = manager.getClients(pdfUri)
     }
     if (clientSet === undefined || clientSet.size === 0) {

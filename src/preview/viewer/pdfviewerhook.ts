@@ -3,6 +3,7 @@ import { lw } from '../../lw'
 import type { ViewerMode } from '../../types'
 import { insert } from './pdfviewermanager'
 import { populate } from './pdfviewerpanel'
+import * as vscodeViewer from './vscodepanel'
 
 export {
     hook
@@ -26,6 +27,8 @@ class PdfViewerHookProvider implements vscode.CustomReadonlyEditorProvider {
             }
             const pdfPanel = await populate(document.uri, webviewPanel)
             void insert(pdfPanel)
+        } else if (viewerLocation === 'tab-vscode') {
+            vscodeViewer.populate(document.uri, webviewPanel)
         } else {
             webviewPanel.onDidChangeViewState(e => { e.webviewPanel.dispose() })
             if (document.uri === undefined || !document.uri.fsPath.toLocaleLowerCase().endsWith('.pdf')) {

@@ -611,6 +611,24 @@
         "category": "LaTeX Workshop"
       },
       {
+        "command": "latex-workshop.vscodeViewer.find",
+        "title": "Find in PDF",
+        "category": "LaTeX Workshop",
+        "enablement": "latex-workshop.vscodeViewerActive"
+      },
+      {
+        "command": "latex-workshop.vscodeViewer.findNext",
+        "title": "Find Next in PDF",
+        "category": "LaTeX Workshop",
+        "enablement": "latex-workshop.vscodeViewerActive"
+      },
+      {
+        "command": "latex-workshop.vscodeViewer.findPrevious",
+        "title": "Find Previous in PDF",
+        "category": "LaTeX Workshop",
+        "enablement": "latex-workshop.vscodeViewerActive"
+      },
+      {
         "command": "latex-workshop.clean",
         "title": "%command.clean%",
         "category": "LaTeX Workshop",
@@ -739,6 +757,24 @@
       }
     ],
     "keybindings": [
+      {
+        "key": "ctrl+f",
+        "mac": "cmd+f",
+        "command": "latex-workshop.vscodeViewer.find",
+        "when": "latex-workshop.vscodeViewerActive && editorAreaFocus"
+      },
+      {
+        "key": "f3",
+        "mac": "cmd+g",
+        "command": "latex-workshop.vscodeViewer.findNext",
+        "when": "latex-workshop.vscodeViewerActive && editorAreaFocus"
+      },
+      {
+        "key": "shift+f3",
+        "mac": "shift+cmd+g",
+        "command": "latex-workshop.vscodeViewer.findPrevious",
+        "when": "latex-workshop.vscodeViewerActive && editorAreaFocus"
+      },
       {
         "key": "ctrl+l alt+m",
         "mac": "cmd+l alt+m",
@@ -1719,7 +1755,8 @@
             "tab",
             "external",
             "legacy",
-            "singleton"
+            "singleton",
+            "tab-vscode"
           ],
           "markdownDescription": "The default PDF viewer.",
           "enumDescriptions": [
@@ -1727,7 +1764,8 @@
             "Open PDF with the built-in tab viewer.",
             "[Experimental] Open PDF with the external viewer set in \"View > Pdf > External: command\".",
             "[Legacy] Open PDF with the built-in tab viewer with vscode WebView API.",
-            "[Legacy] Open PDF with the built-in tab viewer with vscode WebView API, reveal existing one if possible."
+            "[Legacy] Open PDF with the built-in tab viewer with vscode WebView API, reveal existing one if possible.",
+            "[Experimental] Open PDF with the lightweight tab viewer based on the PDF preview of VS Code. It needs no local HTTP server, which helps in remote setups, but has no sidebar, theming or other settings of the built-in tab viewer."
           ]
         },
         "latex-workshop.view.pdf.tab.editorGroup": {
@@ -3043,7 +3081,7 @@
   },
   "scripts": {
     "clean": "rimraf out/ .eslintcache",
-    "compile": "tsc -p tsconfig.json && tsc -p viewer/tsconfig.json",
+    "compile": "tsc -p tsconfig.json && tsc -p viewer/tsconfig.json && tsc -p viewer-vscode/tsconfig.json && node viewer-vscode/build.mjs",
     "coverage": "c8 --check-coverage --src out/src/ npm run test",
     "lint": "eslint --cache .",
     "lint:fix": "eslint --fix --cache .",
@@ -3051,6 +3089,7 @@
     "test": "node ./out/test/runTest.js",
     "watch-src": "tsc -watch -p tsconfig.json",
     "watch-viewer": "tsc -watch -p viewer/tsconfig.json",
+    "watch-viewer-vscode": "node viewer-vscode/build.mjs --watch",
     "update-grammar": "node ./dev/update-grammar.mjs"
   },
   "dependencies": {

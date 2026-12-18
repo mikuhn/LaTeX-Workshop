@@ -22,6 +22,8 @@ export default [{
         "**/out",
         "**/node_modules",
         "viewer/viewer.mjs",
+        // Vendored from VS Code's pdf-preview, in its style; type-checked by viewer-vscode/tsconfig.json
+        "viewer-vscode/",
         "viewer/wasm/*.js",
         "**/.idea/",
         "**/__pycache__/",

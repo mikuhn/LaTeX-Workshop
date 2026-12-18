@@ -1,0 +1,25 @@
+/* The mark of forward SyncTeX, like the indicators of the full viewer (viewer/latexworkshop.css) */
+.synctex-indicator {
+	position: absolute;
+	z-index: 1;
+	pointer-events: none;
+	animation: synctex-fade 1.5s ease-in forwards;
+}
+
+.synctex-indicator.circle {
+	width: 16px;
+	height: 16px;
+	margin: -8px 0 0 -8px;
+	border-radius: 50%;
+	background-color: rgba(255, 0, 0, 0.6);
+}
+
+.synctex-indicator.rectangle {
+	background-color: rgba(255, 0, 0, 0.2);
+	outline: 1px solid rgba(255, 0, 0, 0.6);
+}
+
+@keyframes synctex-fade {
+	0%, 40% { opacity: 1; }
+	100% { opacity: 0; }
+}

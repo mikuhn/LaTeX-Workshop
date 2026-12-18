@@ -46,7 +46,7 @@ export type FileCache = {
     ast?: Ast.Root
 }
 
-export type ViewerMode = 'browser' | 'tab' | 'external' | 'legacy' | 'singleton'
+export type ViewerMode = 'browser' | 'tab' | 'external' | 'legacy' | 'singleton' | 'tab-vscode'
 
 export type SyncTeXRecordToPDF = {
     page: number,

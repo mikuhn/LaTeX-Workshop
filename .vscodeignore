@@ -12,6 +12,7 @@ src/**/*.md
 samples/
 types/
 viewer/**/*.ts
+viewer-vscode/
 .devcontainer/
 .github/
 .gitignore
