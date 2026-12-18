@@ -23,6 +23,8 @@ const pdfjsDir = path.dirname(createRequire(import.meta.url).resolve('pdfjs-dist
 function copyPdfJsFiles() {
     const copy = (from, to) => fs.cpSync(path.join(pdfjsDir, from), path.join(outDir, to), { recursive: true })
     copy('build/pdf.worker.min.mjs', 'pdfjs/pdf.worker.min.mjs')
+    // The bundle loses the license header of pdf.js, which esbuild doesn't recognize
+    copy('LICENSE', 'pdfjs/LICENSE')
     copy('cmaps', 'pdfjs/cmaps')
     copy('standard_fonts', 'pdfjs/standard_fonts')
     for (const file of fs.readdirSync(path.join(pdfjsDir, 'web/images')).filter(name => name.startsWith('annotation-') || name === 'loading-icon.gif')) {
@@ -45,6 +47,8 @@ const options = {
 
 fs.rmSync(outDir, { recursive: true, force: true })
 copyPdfJsFiles()
+// The license of the code from VS Code, as viewer-vscode/ itself isn't packaged
+fs.cpSync(path.join(srcDir, 'LICENSE.txt'), path.join(outDir, 'LICENSE.txt'))
 if (process.argv.includes('--watch')) {
     await (await esbuild.context(options)).watch()
 } else {
