@@ -612,19 +612,19 @@
       },
       {
         "command": "latex-workshop.vscodeViewer.find",
-        "title": "Find in PDF",
+        "title": "%command.vscodeViewer.find%",
         "category": "LaTeX Workshop",
         "enablement": "latex-workshop.vscodeViewerActive"
       },
       {
         "command": "latex-workshop.vscodeViewer.findNext",
-        "title": "Find Next in PDF",
+        "title": "%command.vscodeViewer.findNext%",
         "category": "LaTeX Workshop",
         "enablement": "latex-workshop.vscodeViewerActive"
       },
       {
         "command": "latex-workshop.vscodeViewer.findPrevious",
-        "title": "Find Previous in PDF",
+        "title": "%command.vscodeViewer.findPrevious%",
         "category": "LaTeX Workshop",
         "enablement": "latex-workshop.vscodeViewerActive"
       },

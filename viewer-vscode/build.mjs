@@ -8,8 +8,10 @@ import * as esbuild from 'esbuild'
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
 
-const srcDir = import.meta.dirname
+// Not import.meta.dirname, which needs Node.js 20.11, while CONTRIBUTING.md asks for v18
+const srcDir = path.dirname(fileURLToPath(import.meta.url))
 const outDir = path.join(srcDir, '..', 'out', 'viewer-vscode')
 const pdfjsDir = path.dirname(createRequire(import.meta.url).resolve('pdfjs-dist/package.json'))
 
