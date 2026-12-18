@@ -3090,6 +3090,7 @@
     "watch-src": "tsc -watch -p tsconfig.json",
     "watch-viewer": "tsc -watch -p viewer/tsconfig.json",
     "watch-viewer-vscode": "node viewer-vscode/build.mjs --watch",
+    "test-viewer-vscode": "node --test viewer-vscode/test/synctex.test.mjs",
     "update-grammar": "node ./dev/update-grammar.mjs"
   },
   "dependencies": {
